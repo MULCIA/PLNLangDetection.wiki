@@ -24,4 +24,8 @@ En la siguiente imagen, se observa el esquema general, siendo la pista superior 
 
 ![principal](http://www.nltk.org/images/supervised-classification.png)
 
+Para la ejecución del segundo script, el que realiza la clasificación, necesitamos dados los requisitos del trabajo obtener otro corpus para evaluarlo. En este caso, se ha realizado un pequeño desarrollo que obtiene un corpus por temas y lenguajes a partir de Wikipedia.
 
+Una vez realizado esto, se puede proceder a lanzar este script indicando el fichero de configuración con los parámetros obtenidos anteriormente en el entrenamiento y el directorio con el corpus obtenido de Wikipedia.
+
+Tras realizar la evaluación, el sistema realiza un conteo de los aciertos y errores, para construir una matriz que enfrenta cada idioma con todos los demás y calcular las colisiones entre ellos.
