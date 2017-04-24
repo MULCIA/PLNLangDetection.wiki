@@ -77,6 +77,70 @@ Y a coninuación, la obtención de los ficheros de europarl_raw/, así como, un 
             print("%s : %i ficheros" %(lang,len(files[lang])))
         return files
 
+Tras ello, se procede a la obtención del conjunto de entrenamiento, así como, el etiquetado para poder realizar el proceso de entrenamiento:
+
+`X_train, y_train = parse_files(args.dataset)`
+
+    def get_chunks(words):
+        sentences = list()
+    
+        offset = 0
+        chunk_len = random.randint(1,20)
+        rest = len(words) - chunk_len
+        
+        while rest > 0:
+            chunk = words[offset:offset+chunk_len]
+            sentences.append(' '.join(chunk))
+            offset += chunk_len
+            chunk_len = random.randint(1,20)
+            rest -= chunk_len
+    
+        return sentences
+    
+    def get_sentences(text):
+        words = re.compile('\w+').findall(text)
+        return get_chunks(words) 
+    
+    def parse_files(data_path):
+        X_set = list()
+        y_set = list()
+        languages = [d for d in listdir(data_path) if not d.startswith('.')]
+        for lang in languages:
+            files = [f for f in listdir('%s/%s/'%(data_path,lang)) if not f.startswith('.')]
+            for fil in tqdm(files):
+                with open('%s/%s/%s'%(data_path, lang, fil)) as f:
+                    sentences = get_sentences(f.read())
+                    for sentence in sentences:
+                        X_set.append(sentence)
+                        y_set.append(lang)
+        return X_set,y_set
+
+Como se puede observar, se realiza una separación aleatoria del texto en frases de entre 1 y 20 palabras. Aunque esto no es obligatorio aquí (sólo en classify.py) la función get_chunks hace ese proceso. Si se desea evitar, simplemente sustituir la función get_sentences por:
+
+    def get_sentences(text):
+        words = re.compile('\w+').findall(text)
+        return ' '.join(words)
+
+La expresión regular **\w+** permite obtener un texto con sólo palabras, evitando otros caracteres.
+
+A continuación, se realiza el entrenamiento:
+
+    pipe = Pipeline([
+            ('vectorizer', TfidfVectorizer(stop_words=stopwords.words('english'), min_df=0)),
+            ('classifier', MultinomialNB(alpha=0.0005)),
+        ])
+    
+        model = pipe.fit(X_train,y_train)
+
+En este caso, se ha optado por usar la librería [sklearn](http://scikit-learn.org/stable/), en concreto **TfidfVectorizer** como utilidad para transformar la información desde europarl a valores numéricos que puede entender la red bayesiana.
+
+Y por otro lado, se ha optado por **MultinomialNB** o **Naive Baiyes MultinomialNB**, por su simpleza y ser adecuada para problemas de clasificación.
+
+Por último, se procede a guardar en fichero el modelo entrenado para su posterior uso en classify.py, y cuyo código se muestra a continuación:
+
+    with open('model.pickle', 'wb') as f:
+        pickle.dump(pipe, f, protocol=2)
+
 ## classify.py
 
 Este script es el responsable de realizar la evaluación. La salida del mismo es por consola, finalizando con una matriz de confusión, como se muestra a continuación:
