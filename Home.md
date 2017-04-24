@@ -132,7 +132,7 @@ A continuación, se realiza el entrenamiento:
     
         model = pipe.fit(X_train,y_train)
 
-En este caso, se ha optado por usar la librería [sklearn](http://scikit-learn.org/stable/), en concreto **TfidfVectorizer** como utilidad para transformar la información desde europarl a valores numéricos que puede entender la [red bayesiana](https://es.wikipedia.org/wiki/Red_bayesiana).
+En este caso, se ha optado por usar la librería [sklearn](http://scikit-learn.org/stable/), en concreto **TfidfVectorizer** como utilidad para transformar la información desde europarl a valores numéricos que puede entender la [red bayesiana](https://es.wikipedia.org/wiki/Red_bayesiana). Exactamente ayuda a extraer la característica de [frecuencia de término](https://es.wikipedia.org/wiki/Tf-idf), es decir, es una medida numérica que expresa cuán relevante es una palabra para un documento en una colección.
 
 Y por otro lado, se ha optado por **MultinomialNB** o **Naive Baiyes MultinomialNB**, por su simpleza y ser adecuada para problemas de clasificación.
 
