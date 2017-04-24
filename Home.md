@@ -4,9 +4,9 @@ Este proyecto ha sido desarrollado para ser evaluado en la asignatura de Procesa
 
 Los requisitos quedan explicados (en inglés) en el siguiente [link](https://github.com/MULCIA/PLNLangDetection#requirements). El objetivo aquí es explicar la solución al problema.
 
-Para la implementación de la solución se ha empleado Python3.6 y, aunque se ha usado [Future](https://docs.python.org/2/library/__future__.html) para hacer el código retrocompatible con versiones anteriores de Python, se recomienda usar la misma versión que durante su desarrollo.
+Para la implementación de la solución se ha empleado Python3.6.
 
-Las librerías utilizadas se encuentran en [requirements.txt](https://raw.githubusercontent.com/MULCIA/PLNLangDetection/master/requirements.txt). Su instalación se realiza mediante pip3 (o pip, si se pretende ejecutar con versiones de Python 2.X), de la siguiente manera:
+Las librerías utilizadas se encuentran en [requirements.txt](https://raw.githubusercontent.com/MULCIA/PLNLangDetection/master/requirements.txt). Su instalación se realiza mediante pip3, de la siguiente manera:
 
 `pip3 install -r requirements.txt`
 
@@ -42,7 +42,16 @@ Una vez ejecutado, se obtiene un fichero llamado modle.pickle, que contiene el m
 
 Antes de pasar a comentar el código, hay que tener en cuenta que el número de ficheros de europarl es elevado, como se indica en el siguiente [link](https://github.com/MULCIA/PLNLangDetection#europarl), por lo que la ejecución del sistema puede tomar varios minutos, dependiendo del rendimiento de la máquina donde se realiza la ejecución.
 
-**Comentar aquí el código**
+En cuanto a la implementación, en primer lugar se pretende obtener los parámetros introducidos en la llamada por consola:
+
+    parser = argparse.ArgumentParser(description='Train model for document classification')
+    parser.add_argument('languages', metavar='M', type=str, help='Languages for training')
+    parser.add_argument('dataset', metavar='D', type=str, help='Folder containing the documents within the subfolders')
+    args = parser.parse_args()
+
+Para ello se hace uso de la librería [argparse](https://docs.python.org/3/library/argparse.html), la cual simplifica este problema, controlando errores en la llamada.
+
+
 
 ## classify.py
 
