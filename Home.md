@@ -231,7 +231,7 @@ Este es un script que se puede utilizar de la siguiente forma:
 
 Su objetivo es poder ejecutar el clasificador indicando el modelo y el texto a identificar, obteniendo una salida como la siguiente:
 
-`This is an example.	english`
+`This is an example.	**english**`
 
 Dado que no entra dentro del objetivo de este trabajo, no se comenta el código, aunque es muy parecido, e incluso más simple, que lo comentado anteriormente.
 
