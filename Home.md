@@ -82,3 +82,26 @@ En esta ocasión, necesita de:
 * languages.txt fichero que contiene la lista de lenguajes que se desea evaluar, al igual que en train.py.
 * ./wikipedia/ es el directorio utilizado para probar el sistema durante su desarrollo. El directorio puede ser cualquier otro con directorios por cada lenguaje en su interior. En este caso, se ha utilizado el subproyecto indicado anteriormente para utilizar wikipedia como corpus y realizar así la evaluación.
 
+**Comentar aquí el código**
+
+## _classify.py
+
+Este es un script que se puede utilizar de la siguiente forma:
+
+`~$ python3 classify.py model.pickle "This is an example."`
+
+Su objetivo es poder ejecutar el clasificador indicando el modelo y el texto a identificar, obteniendo una salida como la siguiente:
+
+`This is an example.	english`
+
+## Tecnologías
+
+Las tecnologías utilizadas son:
+* [python3](https://www.python.org/download/releases/3.0/)
+* [pip3](https://pypi.python.org/pypi/pip)
+* [scikit-learn](http://scikit-learn.org/)
+* [nltk](http://www.nltk.org/)
+* [numpy](http://www.numpy.org/) 
+* [scipy](https://www.scipy.org/)
+* [tqdm](https://pypi.python.org/pypi/tqdm)
+* [wikipedia](https://pypi.python.org/pypi/wikipedia/)
