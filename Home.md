@@ -1,31 +1,48 @@
-Bienvenidos a la Wiki de PLNLangDetection!
+# Bienvenidos a la Wiki de PLNLangDetection!
 
 Este proyecto ha sido desarrollado para ser evaluado en la asignatura de Procesamiento del Lenguaje Natural del Máster Universitario en Lógica, Computación e Inteligencia Artificial de la Universidad de Sevilla.
 
-Los requisitos quedan explicados (en inglés) en el siguiente [link](https://github.com/MULCIA/PLNLangDetection). El objetivo aquí es explicar la solución.
+Los requisitos quedan explicados (en inglés) en el siguiente [link](https://github.com/MULCIA/PLNLangDetection#requirements). El objetivo aquí es explicar la solución al problema.
 
-Este sistema tiene dos partes principales:
-* Script de entrenamiento de la red bayesiana.
-* Script de evaluación de ficheros.
+Para la implementación de la solución se ha empleado Python3.6 y, aunque se ha usado [Future](https://docs.python.org/2/library/__future__.html) para hacer el código retrocompatible con versiones anteriores de Python, se recomienda usar la misma versión que durante su desarrollo.
 
-Pero para poder ejecutar ambos script se necesita tener determinados ficheros.
+Las librerías utilizadas se encuentran en [requirements.txt](https://raw.githubusercontent.com/MULCIA/PLNLangDetection/master/requirements.txt). Su instalación se realiza mediante pip3 (o pip, si se pretende ejecutar con versiones de Python 2.X), de la siguiente manera:
 
-En primer lugar, es necesario contar con un buen corpus de palabras para poder entrenar el sistema. Para ello, se ha utilizado Europarl, que consiste en una serie de ficheros organizados por idiomas, que contienen los mismos textos traducidos a todos los idiomas soportados a partir del diario de sesiones del parlamento europeo.
+`pip3 install -r requirements.txt`
 
-Su obtención se ve facilitada por el uso de la librería NLTK.
+Previamente, se necesitan datos con los que entrenar al sistema y con los que realizar su evaluación. 
 
-Una vez obtenido el corpus desde Europarl, se puede ejecutar el script de entrenamiento. Este script contiene por un lado un análisis del corpus indicado en la llamada al sistema. En siguiente lugar, realiza un procesado de estos ficheros, de forma que se queden limpios de todo texto que no contenga palabras, es decir, las frases que dicen los eurodiputados durante las sesiones en el parlamento. Los ficheros son separados en un conjunto de entrenamiento, que contiene frases, y se asocia a cada frase una etiqueta, para su clasificación posterior por idiomas.
+Para los datos de entrenamiento, se ha utilizado [Europarl](http://www.statmt.org/europarl/), concretamente los datos provenientes del siguiente [link](http://nltk.ldc.upenn.edu/packages/corpora/europarl_raw.zip).
 
-Para realizar la clasificación se ha utilizado una red Bayesiana, con clasificador Naive Baiyes MultinomialNB el cual es adecuado para problemas de clasificación como en este caso.
+Para los datos de evaluación, se ha realizado un desarrollo propio, el cual realiza una descarga de ficheros de texto procesados por idioma y tema. Más información en el siguiente [link](https://github.com/serrodcal/WikiCorpus). En el propio repositorio, se encuentra un ejemplo de fichero [topics.json](https://raw.githubusercontent.com/serrodcal/WikiCorpus/master/topics.json), mediante el cual se indica al script los idiomas que se desean contemplar, junto al nombre del directorio objetivo y los temas a descargar.
 
-Al finalizar la ejecución del script de entrenamiento, se obtiene un fichero cuyo contenido son los parámetros internos de la red Bayesiana que permitirá no tener que entrenar una y otra vez la red Bayesiana de cara a realizar una clasificación.
+Para desarrollar el sistema, y cumplir con los requisitos, se ha optado por la creación de dos scripts:
+* Script para entrenamiento, [train.py](https://raw.githubusercontent.com/MULCIA/PLNLangDetection/master/train.py).
+* Script para evaluación, [classify.py](https://raw.githubusercontent.com/MULCIA/PLNLangDetection/master/classify.py).
 
-En la siguiente imagen, se observa el esquema general, siendo la pista superior lo explicado hasta aquí.
+Ambos scripts se explican a continuación, pasando a comentar también su código para facilitar su entendimiento.
+
+Un esquema general se puede observar a continuación, donde (a) es una aproximación a train.py, y (b) una aproximación a classify.py.
 
 ![principal](http://www.nltk.org/images/supervised-classification.png)
 
-Para la ejecución del segundo script, el que realiza la clasificación, necesitamos dados los requisitos del trabajo obtener otro corpus para evaluarlo. En este caso, se ha realizado un pequeño desarrollo que obtiene un corpus por temas y lenguajes a partir de Wikipedia.
+## train.py
 
-Una vez realizado esto, se puede proceder a lanzar este script indicando el fichero de configuración con los parámetros obtenidos anteriormente en el entrenamiento y el directorio con el corpus obtenido de Wikipedia.
+Este script es el responsable de realizar el entrenamiento y generar un modelo que se podrá utilizar posteriormente en classify.py para realizar evaluaciones, evitando la necesidad de entrenar el sistema una y otra vez.
 
-Tras realizar la evaluación, el sistema realiza un conteo de los aciertos y errores, para construir una matriz que enfrenta cada idioma con todos los demás y calcular las colisiones entre ellos.
+Este script se ejecuta de la siguiente forma:
+
+`~$ python3 train.py languages.txt europarl_raw`
+
+En este caso, se utiliza europarl_raw/, como se indica anteriormente, el cual contiene varios directorios por idioma con los mismos textos traducidos a varios idiomas, obtenidos del diario de sesiones del parlamento Europeo. También se indica un fichero [languages.txt](https://raw.githubusercontent.com/MULCIA/PLNLangDetection/master/languages.txt), donde se indica que lenguajes se quiere tener en cuenta a la hora de realizar el entrenamiento. 
+
+Es importante que para cada lenguaje indicado en languages.txt exista un directorio fuente dentro de europarl_raw/.
+
+Una vez ejecutado, se obtiene un fichero llamado modle.pickle, que contiene el modelo necesario para realizar la evaluación en el otro script.
+
+Antes de pasar a comentar el código, hay que tener en cuenta que el número de ficheros de europarl es elevado, como se indica en el siguiente [link](https://github.com/MULCIA/PLNLangDetection#europarl), por lo que la ejecución del sistema puede tomar varios minutos, dependiendo del rendimiento de la máquina donde se realiza la ejecución.
+
+**Comentar aquí el código**
+
+## classify.py
+
