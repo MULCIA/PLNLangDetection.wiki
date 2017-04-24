@@ -179,7 +179,23 @@ En esta ocasión, necesita de:
 * languages.txt fichero que contiene la lista de lenguajes que se desea evaluar, al igual que en train.py.
 * ./wikipedia/ es el directorio utilizado para probar el sistema durante su desarrollo. El directorio puede ser cualquier otro con directorios por cada lenguaje en su interior. En este caso, se ha utilizado el subproyecto indicado anteriormente para utilizar wikipedia como corpus y realizar así la evaluación.
 
-**Comentar aquí el código**
+En cuanto a la implementación, se vuelve a utilizar [argparse](https://docs.python.org/3/library/argparse.html), indicando en este caso los parámetros propios de este script:
+
+    parser = argparse.ArgumentParser(description='Files classification')
+    parser.add_argument('model', metavar='M', type=str, help='Pickle file')
+    parser.add_argument('languages', metavar='M', type=str, help='Languages for training')
+    parser.add_argument('dataset', metavar='D', type=str, help='Folder containing the documents within the subfolders')
+    args = parser.parse_args()
+
+Lo siguiente se realiza igual que en el script train.py, ya que se repiten los parámetros, es decir, idiomas a tener en cuenta en la clasificación y el directorio con los ficheros a evaluar (procedentes de wikipedia en este caso):
+
+    languages_for_classify = list(open(args.languages,'r'))[0].rstrip().split(',') #Remove \n
+    
+    files = find_files(args.dataset, languages_for_classify)
+
+Por ello, se omite la explicación, ya que se puede ver en train.py.
+
+
 
 ## _classify.py
 
