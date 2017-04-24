@@ -192,10 +192,36 @@ Lo siguiente se realiza igual que en el script train.py, ya que se repiten los p
     languages_for_classify = list(open(args.languages,'r'))[0].rstrip().split(',') #Remove \n
     
     files = find_files(args.dataset, languages_for_classify)
+    
+    to_predict,test = parse_files(args.dataset)
 
 Por ello, se omite la explicación, ya que se puede ver en train.py.
 
+En este caso, se emplea la red bayesiana junto con el modelo obtenido por parámetro (fichero model.pickle) para hacer la clasificación:
 
+`predicted = classify(to_predict)`
+
+    def classify(to_predict):
+        with open(args.model, 'rb') as f:
+            model = pickle.load(f)
+        return model.predict(to_predict)
+
+El propio objeto 'model' contiene lo necesario para hacer la predicción, es decir, la red bayesiana, la utilidad que vectoriza la entrada, y por último, se utiliza el conjunto 'to_predict' que contiene las frases de entre 1 y 20 palabras a partir del corpus proveniente de wikipedia.
+
+Finalmente, se procede a crear la matriz de confusión, utilizando [nltk](http://www.nltk.org/):
+
+    predicted_str = to_str(predicted)
+    
+    confusion_matrix(predicted_str, test)
+
+La función to_str hace la transformación desde array de NumPy a lista de String. La función confusion_matrix utiliza **nltk.ConfusionMatrix** que provee [nltk](http://www.nltk.org/), el cual espera por un lado las etiquetas a partir de la obtención de los ficheros a clasificar, y los obtenidos a partir de la clasificación. Ambas definiciones se presentan a continuación:
+
+    def to_str(array):
+        return [str(item) for item in array]
+    
+    def confusion_matrix(predicted, test):
+        cm = nltk.ConfusionMatrix(predicted, test)
+        print(cm.pretty_format(sort_by_count=True, show_percents=True, truncate=11))
 
 ## _classify.py
 
@@ -206,6 +232,8 @@ Este es un script que se puede utilizar de la siguiente forma:
 Su objetivo es poder ejecutar el clasificador indicando el modelo y el texto a identificar, obteniendo una salida como la siguiente:
 
 `This is an example.	english`
+
+Dado que no entra dentro del objetivo de este trabajo, no se comenta el código, aunque es muy parecido, e incluso más simple, que lo comentado anteriormente.
 
 ## Tecnologías
 
