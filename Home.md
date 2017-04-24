@@ -132,7 +132,7 @@ A continuación, se realiza el entrenamiento:
     
         model = pipe.fit(X_train,y_train)
 
-En este caso, se ha optado por usar la librería [sklearn](http://scikit-learn.org/stable/), en concreto **TfidfVectorizer** como utilidad para transformar la información desde europarl a valores numéricos que puede entender la red bayesiana.
+En este caso, se ha optado por usar la librería [sklearn](http://scikit-learn.org/stable/), en concreto **TfidfVectorizer** como utilidad para transformar la información desde europarl a valores numéricos que puede entender la [red bayesiana](https://es.wikipedia.org/wiki/Red_bayesiana).
 
 Y por otro lado, se ha optado por **MultinomialNB** o **Naive Baiyes MultinomialNB**, por su simpleza y ser adecuada para problemas de clasificación.
 
@@ -197,7 +197,7 @@ Lo siguiente se realiza igual que en el script train.py, ya que se repiten los p
 
 Por ello, se omite la explicación, ya que se puede ver en train.py.
 
-En este caso, se emplea la red bayesiana junto con el modelo obtenido por parámetro (fichero model.pickle) para hacer la clasificación:
+En este caso, se emplea la [red bayesiana](https://es.wikipedia.org/wiki/Red_bayesiana) junto con el modelo obtenido por parámetro (fichero model.pickle) para hacer la clasificación:
 
 `predicted = classify(to_predict)`
 
@@ -206,7 +206,7 @@ En este caso, se emplea la red bayesiana junto con el modelo obtenido por parám
             model = pickle.load(f)
         return model.predict(to_predict)
 
-El propio objeto 'model' contiene lo necesario para hacer la predicción, es decir, la red bayesiana, la utilidad que vectoriza la entrada, y por último, se utiliza el conjunto 'to_predict' que contiene las frases de entre 1 y 20 palabras a partir del corpus proveniente de wikipedia.
+El propio objeto 'model' contiene lo necesario para hacer la predicción, es decir, la [red bayesiana](https://es.wikipedia.org/wiki/Red_bayesiana), la utilidad que vectoriza la entrada, y por último, se utiliza el conjunto 'to_predict' que contiene las frases de entre 1 y 20 palabras a partir del corpus proveniente de wikipedia.
 
 Finalmente, se procede a crear la matriz de confusión, utilizando [nltk](http://www.nltk.org/):
 
