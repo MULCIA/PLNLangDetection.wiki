@@ -51,7 +51,31 @@ En cuanto a la implementación, en primer lugar se pretende obtener los parámet
 
 Para ello se hace uso de la librería [argparse](https://docs.python.org/3/library/argparse.html), la cual simplifica este problema, controlando errores en la llamada.
 
+El siguiente paso consiste en obtener la lista de lenguajes que se desea utilizar:
 
+`languages_for_training = list(open(args.languages,'r'))[0].rstrip().split(',') #Remove \n`
+
+Y a coninuación, la obtención de los ficheros de europarl_raw/, así como, un filtrado de los idiomas que se desean emplear, como se puede observar a continuación:
+
+`files = find_files(args.dataset, languages_for_training)`
+
+    def get_directories(data_path, languages):
+        directories = [d for d in listdir(data_path) if not d.startswith('.')]
+        for language in languages:
+            if language not in directories:
+                print("Cannot find '" + language + "'' directory into filesystem.")
+                print("Please, check if exists '" + language + "'' into europarl_raw directory or remove from languages.txt.")
+                languages = list()
+                break
+        return languages
+    
+    def find_files(data_path, languages_for_training):
+        files = dict()
+        languages = get_directories(data_path, languages_for_training) 
+        for lang in languages:
+            files[lang] = [f for f in listdir('%s/%s/'%(data_path,lang)) if not f.startswith('.')]
+            print("%s : %i ficheros" %(lang,len(files[lang])))
+        return files
 
 ## classify.py
 
