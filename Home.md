@@ -175,7 +175,7 @@ La ejecución de este script se realiza de la siguiente forma:
 `~$ python3 classify.py model.pickle languages.txt ./wikipedia/`
 
 En esta ocasión, necesita de:
-* model.pickle fichero que contiene el modelo generado anteriormente mediante train.py.
+* model.pickle fichero que contiene el modelo generado anteriormente mediante train.py. Un modelo previamente entrenado se puede encontrar [aquí](https://mega.nz/#!vk4hQRQI!KVaxZlRXKpyQ_8dBnvX0yjAvM_-jp9mclF-LJvQYzk0).
 * languages.txt fichero que contiene la lista de lenguajes que se desea evaluar, al igual que en train.py.
 * ./wikipedia/ es el directorio utilizado para probar el sistema durante su desarrollo. El directorio puede ser cualquier otro con directorios por cada lenguaje en su interior. En este caso, se ha utilizado el subproyecto indicado anteriormente para utilizar wikipedia como corpus y realizar así la evaluación.
 
