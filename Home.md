@@ -46,3 +46,39 @@ Antes de pasar a comentar el código, hay que tener en cuenta que el número de 
 
 ## classify.py
 
+Este script es el responsable de realizar la evaluación. La salida del mismo es por consola, finalizando con una matriz de confusión, como se muestra a continuación:
+
+
+               |                           p                                                  |
+               |                           o                                                  |
+               |                           r                                                  |
+               |             s      e      t      i                    f      s               |
+               |      f      p      n      u      t      g             i      w      d        |
+               |      r      a      g      g      a      e      d      n      e      a      g |
+               |      e      n      l      u      l      r      u      n      d      n      r |
+               |      n      i      i      e      i      m      t      i      i      i      e |
+               |      c      s      s      s      a      a      c      s      s      s      e |
+               |      h      h      h      e      n      n      h      h      h      h      k |
+    -----------+------------------------------------------------------------------------------+
+        french | <14.7%>  0.5%   0.3%   0.5%   0.1%   0.2%   0.1%   0.3%   0.3%   0.1%  25.0% |
+       spanish |   0.3% <12.0%>  0.1%   0.4%   0.1%   0.0%   0.1%   0.0%   0.0%   0.0%   0.0% |
+       english |   0.5%   0.2%  <8.0%>  0.1%   0.1%   0.1%   0.1%   0.1%   0.1%   0.0%   0.7% |
+    portuguese |   0.1%   0.3%   0.0%  <6.8%>  0.0%   0.0%   0.0%   0.0%   0.0%   0.0%   0.1% |
+       italian |   0.3%   0.2%   0.0%   0.1%  <6.4%>  0.0%   0.0%   0.0%   0.0%   0.0%   0.0% |
+        german |   0.1%   0.0%   0.0%   0.0%   0.0%  <6.5%>  0.0%   0.0%   0.0%   0.0%   0.0% |
+         dutch |   0.2%   0.1%   0.0%   0.1%   0.0%   0.0%  <4.0%>  0.0%   0.0%   0.0%   0.0% |
+       finnish |   0.0%   0.0%   0.0%   0.0%   0.0%   0.0%   0.0%  <3.4%>  0.0%   0.0%   0.0% |
+       swedish |   0.0%   0.0%   0.0%   0.0%   0.0%   0.0%   0.0%   0.0%  <3.2%>  0.0%   0.0% |
+        danish |   0.1%   0.1%   0.1%   0.1%   0.0%   0.1%   0.0%   0.0%   0.2%  <1.2%>  0.0% |
+         greek |      .   0.0%   0.0%      .      .   0.0%      .   0.0%   0.0%      .  <0.0%>|
+    -----------+------------------------------------------------------------------------------+
+
+La ejecución de este script se realiza de la siguiente forma:
+
+`~$ python3 classify.py model.pickle languages.txt ./wikipedia/`
+
+En esta ocasión, necesita de:
+* model.pickle fichero que contiene el modelo generado anteriormente mediante train.py.
+* languages.txt fichero que contiene la lista de lenguajes que se desea evaluar, al igual que en train.py.
+* ./wikipedia/ es el directorio utilizado para probar el sistema durante su desarrollo. El directorio puede ser cualquier otro con directorios por cada lenguaje en su interior. En este caso, se ha utilizado el subproyecto indicado anteriormente para utilizar wikipedia como corpus y realizar así la evaluación.
+
