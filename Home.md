@@ -143,7 +143,7 @@ Por último, se procede a guardar en fichero el modelo entrenado para su posteri
 
 ## classify.py
 
-Este script es el responsable de realizar la evaluación. La salida del mismo es por consola, finalizando con una matriz de confusión, como se muestra a continuación:
+Este script es el responsable de realizar la evaluación. Requiere de un corpus de entrada, que debe ser distinto al de entrenamiento, y produce como salida, por consola, una matriz de confusión, como se muestra a continuación:
 
 
                |                           p                                                  |
@@ -170,6 +170,8 @@ Este script es el responsable de realizar la evaluación. La salida del mismo es
          greek |      .   0.0%   0.0%      .      .   0.0%      .   0.0%   0.0%      .  <0.0%>|
     -----------+------------------------------------------------------------------------------+
 
+Esta salida muestra el porcentaje de colisiones que se producen al realizar la evaluación, es decir, qué error comete el clasificador o evaluador.
+
 La ejecución de este script se realiza de la siguiente forma:
 
 `~$ python3 classify.py model.pickle languages.txt ./wikipedia/`
@@ -187,7 +189,7 @@ En cuanto a la implementación, se vuelve a utilizar [argparse](https://docs.pyt
     parser.add_argument('dataset', metavar='D', type=str, help='Folder containing the documents within the subfolders')
     args = parser.parse_args()
 
-Lo siguiente se realiza igual que en el script train.py, ya que se repiten los parámetros, es decir, idiomas a tener en cuenta en la clasificación y el directorio con los ficheros a evaluar (procedentes de wikipedia en este caso):
+Lo siguiente es realizar, igual que en el script train.py, la obtención de la configuración de los idiomas que se desean evaluar, y el directorio con el corpus de evaluación. El corpus debe estár organizado de la misma forma que se organiza el contenido en _europarl_raw/_ y que ha quedado descrito previamente:
 
     languages_for_classify = list(open(args.languages,'r'))[0].rstrip().split(',') #Remove \n
     
@@ -197,7 +199,7 @@ Lo siguiente se realiza igual que en el script train.py, ya que se repiten los p
 
 Por ello, se omite la explicación, ya que se puede ver en train.py.
 
-En este caso, se emplea la [red bayesiana](https://es.wikipedia.org/wiki/Red_bayesiana) junto con el modelo obtenido por parámetro (fichero model.pickle) para hacer la clasificación:
+En este caso, se emplea la [red bayesiana](https://es.wikipedia.org/wiki/Red_bayesiana) junto con el modelo obtenido por parámetro (fichero _model.pickle_) para hacer la clasificación:
 
 `predicted = classify(to_predict)`
 
@@ -206,7 +208,7 @@ En este caso, se emplea la [red bayesiana](https://es.wikipedia.org/wiki/Red_bay
             model = pickle.load(f)
         return model.predict(to_predict)
 
-El propio objeto 'model' contiene lo necesario para hacer la predicción, es decir, la [red bayesiana](https://es.wikipedia.org/wiki/Red_bayesiana), la utilidad que vectoriza la entrada, y por último, se utiliza el conjunto 'to_predict' que contiene las frases de entre 1 y 20 palabras a partir del corpus proveniente de wikipedia.
+El propio objeto _model_ contiene lo necesario para hacer la predicción, es decir, la [red bayesiana](https://es.wikipedia.org/wiki/Red_bayesiana), la utilidad que vectoriza la entrada, y por último, se utiliza el conjunto 'to_predict' que contiene las frases de entre 1 y 20 palabras a partir del corpus proveniente de wikipedia.
 
 Finalmente, se procede a crear la matriz de confusión, utilizando [nltk](http://www.nltk.org/):
 
@@ -214,7 +216,7 @@ Finalmente, se procede a crear la matriz de confusión, utilizando [nltk](http:/
     
     confusion_matrix(predicted_str, test)
 
-La función to_str hace la transformación desde array de NumPy a lista de String. La función confusion_matrix utiliza **nltk.ConfusionMatrix** que provee [nltk](http://www.nltk.org/), el cual espera por un lado las etiquetas a partir de la obtención de los ficheros a clasificar, y los obtenidos a partir de la clasificación. Ambas definiciones se presentan a continuación:
+La función _to_str_ hace la transformación desde array de NumPy a lista de _String_. La función confusion_matrix utiliza **nltk.ConfusionMatrix** que provee [nltk](http://www.nltk.org/), el cual espera por un lado las etiquetas a partir de la obtención de los ficheros a clasificar, y los obtenidos a partir de la clasificación. Ambas definiciones se presentan a continuación:
 
     def to_str(array):
         return [str(item) for item in array]
