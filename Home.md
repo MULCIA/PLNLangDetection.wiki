@@ -1,6 +1,6 @@
 # Bienvenidos a la Wiki de PLNLangDetection!
 
-Este proyecto ha sido desarrollado para ser evaluado en la asignatura de Procesamiento del Lenguaje Natural del [Máster Universitario en Lógica, Computación e Inteligencia Artificial](https://www.informatica.us.es/index.php/masteres/mulcia) de la [Universidad de Sevilla](http://www.us.es/).
+Este proyecto ha sido desarrollado por Sergio Rodríguez Calvo para ser evaluado en la asignatura de Procesamiento del Lenguaje Natural del [Máster Universitario en Lógica, Computación e Inteligencia Artificial](https://www.informatica.us.es/index.php/masteres/mulcia) de la [Universidad de Sevilla](http://www.us.es/).
 
 Los requisitos quedan explicados (en inglés) en el siguiente [link](https://github.com/MULCIA/PLNLangDetection#requirements). El objetivo aquí es explicar la solución al problema.
 
@@ -53,11 +53,11 @@ Para ello se hace uso de la librería [argparse](https://docs.python.org/3/libra
 
 El siguiente paso consiste en obtener la lista de lenguajes que se desea utilizar:
 
-`languages_for_training = list(open(args.languages,'r'))[0].rstrip().split(',') #Remove \n`
+    languages_for_training = list(open(args.languages,'r'))[0].rstrip().split(',') #Remove \n
 
 Y a coninuación, se realiza la busqueda de los ficheros de _europarl_raw/_, así como, un filtrado de los idiomas que se desean emplear (_get_directories_), como se puede observar a continuación:
 
-`files = find_files(args.dataset, languages_for_training)`
+    files = find_files(args.dataset, languages_for_training)
 
     def get_directories(data_path, languages):
         directories = [d for d in listdir(data_path) if not d.startswith('.')]
@@ -79,7 +79,7 @@ Y a coninuación, se realiza la busqueda de los ficheros de _europarl_raw/_, as�
 
 Tras ello, se procede a la obtención del conjunto de entrenamiento, así como, el etiquetado para poder realizar el proceso de entrenamiento:
 
-`X_train, y_train = parse_files(args.dataset)`
+    X_train, y_train = parse_files(args.dataset)
 
     def get_chunks(words):
         sentences = list()
@@ -201,7 +201,7 @@ Por ello, se omite la explicación, ya que se puede ver en train.py.
 
 En este caso, se emplea la [red bayesiana](https://es.wikipedia.org/wiki/Red_bayesiana) junto con el modelo obtenido por parámetro (fichero _model.pickle_) para hacer la clasificación:
 
-`predicted = classify(to_predict)`
+    predicted = classify(to_predict)
 
     def classify(to_predict):
         with open(args.model, 'rb') as f:
