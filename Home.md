@@ -247,4 +247,5 @@ Las tecnologías utilizadas son:
 * [numpy](http://www.numpy.org/) 
 * [scipy](https://www.scipy.org/)
 * [tqdm](https://pypi.python.org/pypi/tqdm)
+* [pickle](https://docs.python.org/3.1/library/pickle.html)
 * [wikipedia](https://pypi.python.org/pypi/wikipedia/)
