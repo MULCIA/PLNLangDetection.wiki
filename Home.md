@@ -1,6 +1,6 @@
 # Bienvenidos a la Wiki de PLNLangDetection!
 
-Este proyecto ha sido desarrollado para ser evaluado en la asignatura de Procesamiento del Lenguaje Natural del Máster Universitario en Lógica, Computación e Inteligencia Artificial de la Universidad de Sevilla.
+Este proyecto ha sido desarrollado para ser evaluado en la asignatura de Procesamiento del Lenguaje Natural del [Máster Universitario en Lógica, Computación e Inteligencia Artificial](https://www.informatica.us.es/index.php/masteres/mulcia) de la [Universidad de Sevilla](http://www.us.es/).
 
 Los requisitos quedan explicados (en inglés) en el siguiente [link](https://github.com/MULCIA/PLNLangDetection#requirements). El objetivo aquí es explicar la solución al problema.
 
