@@ -6,7 +6,7 @@ Los requisitos quedan explicados (en inglés) en el siguiente [link](https://git
 
 Para la implementación de la solución se ha empleado Python3.6.
 
-Las librerías utilizadas se encuentran en [requirements.txt](https://raw.githubusercontent.com/MULCIA/PLNLangDetection/master/requirements.txt). Su instalación se realiza mediante pip3, de la siguiente manera:
+Las librerías utilizadas se encuentran en [requirements.txt](https://raw.githubusercontent.com/MULCIA/PLNLangDetection/master/requirements.txt). Su instalación se realiza mediante [pip3](http://stackoverflow.com/a/6587528/4436650), de la siguiente manera:
 
 `pip3 install -r requirements.txt`
 
@@ -20,7 +20,7 @@ Para desarrollar el sistema, y cumplir con los requisitos, se ha optado por la c
 * Script para entrenamiento, [train.py](https://raw.githubusercontent.com/MULCIA/PLNLangDetection/master/train.py).
 * Script para evaluación, [classify.py](https://raw.githubusercontent.com/MULCIA/PLNLangDetection/master/classify.py).
 
-Ambos scripts se explican a continuación, pasando a comentar también su código para facilitar su entendimiento.
+Ambos scripts se explican a continuación:
 
 Un esquema general se puede observar a continuación, donde (a) es una aproximación a train.py, y (b) una aproximación a classify.py.
 
@@ -32,15 +32,15 @@ Este script es el responsable de realizar el entrenamiento y generar un modelo q
 
 Este script se ejecuta de la siguiente forma:
 
-`~$ python3 train.py languages.txt europarl_raw`
+`~$ python3 train.py languages.txt europarl_raw/`
 
-En este caso, se utiliza europarl_raw/, como se indica anteriormente, el cual contiene varios directorios por idioma con los mismos textos traducidos a varios idiomas, obtenidos del diario de sesiones del parlamento Europeo. También se indica un fichero [languages.txt](https://raw.githubusercontent.com/MULCIA/PLNLangDetection/master/languages.txt), donde se indica que lenguajes se quiere tener en cuenta a la hora de realizar el entrenamiento. 
+En este caso, se utiliza el directorio que se obtiene desde europarl, _europarl_raw/_, como se indica anteriormente, el cual contiene los mismos textos obtenidos a partir del diario de sesiones del parlamento Europeo y traducidos a los idiomas oficiales de la Unión Europea, separados por en directorios por idiomas. También es necesario un fichero _[languages.txt](https://raw.githubusercontent.com/MULCIA/PLNLangDetection/master/languages.txt)_, donde se indica que lenguajes se quiere tener en cuenta a la hora de realizar el entrenamiento. 
 
-Es importante que para cada lenguaje indicado en languages.txt exista un directorio fuente dentro de europarl_raw/.
+Es importante que para cada lenguaje indicado en _languages.txt_ exista un directorio fuente dentro de _europarl_raw/_ con el mismo nombre.
 
-Una vez ejecutado, se obtiene un fichero llamado modle.pickle, que contiene el modelo necesario para realizar la evaluación en el otro script.
+Una vez ejecutado el sistema produce un fichero llamado _[modle.pickle](https://mega.nz/#!vk4hQRQI!KVaxZlRXKpyQ_8dBnvX0yjAvM_-jp9mclF-LJvQYzk0)_, que contiene el modelo necesario para realizar la evaluación en el script que se comentará posteriormente.
 
-Antes de pasar a comentar el código, hay que tener en cuenta que el número de ficheros de europarl es elevado, como se indica en el siguiente [link](https://github.com/MULCIA/PLNLangDetection#europarl), por lo que la ejecución del sistema puede tomar varios minutos, dependiendo del rendimiento de la máquina donde se realiza la ejecución.
+Antes de pasar a comentar el código, hay que tener en cuenta que el número de ficheros de europarl es elevado, como se indica en el siguiente [link](https://github.com/MULCIA/PLNLangDetection#europarl), por lo que la ejecución del sistema puede tomar varios minutos, y que puede variar dependiendo del rendimiento de la máquina donde se realiza la ejecución.
 
 En cuanto a la implementación, en primer lugar se pretende obtener los parámetros introducidos en la llamada por consola:
 
@@ -49,13 +49,13 @@ En cuanto a la implementación, en primer lugar se pretende obtener los parámet
     parser.add_argument('dataset', metavar='D', type=str, help='Folder containing the documents within the subfolders')
     args = parser.parse_args()
 
-Para ello se hace uso de la librería [argparse](https://docs.python.org/3/library/argparse.html), la cual simplifica este problema, controlando errores en la llamada.
+Para ello se hace uso de la librería [argparse](https://docs.python.org/3/library/argparse.html), la cual simplifica esta tarea y ayuda controlando errores en la llamada.
 
 El siguiente paso consiste en obtener la lista de lenguajes que se desea utilizar:
 
 `languages_for_training = list(open(args.languages,'r'))[0].rstrip().split(',') #Remove \n`
 
-Y a coninuación, la obtención de los ficheros de europarl_raw/, así como, un filtrado de los idiomas que se desean emplear, como se puede observar a continuación:
+Y a coninuación, se realiza la busqueda de los ficheros de _europarl_raw/_, así como, un filtrado de los idiomas que se desean emplear (_get_directories_), como se puede observar a continuación:
 
 `files = find_files(args.dataset, languages_for_training)`
 
@@ -115,7 +115,7 @@ Tras ello, se procede a la obtención del conjunto de entrenamiento, así como, 
                         y_set.append(lang)
         return X_set,y_set
 
-Como se puede observar, se realiza una separación aleatoria del texto en frases de entre 1 y 20 palabras. Aunque esto no es obligatorio aquí (sólo en classify.py) la función get_chunks hace ese proceso. Si se desea evitar, simplemente sustituir la función get_sentences por:
+Como se puede observar, se realiza una separación aleatoria del texto en frases de entre 1 y 20 palabras (_get_chunks_). Aunque esto no es obligatorio aquí (sólo en classify.py) se ha unificado en ambos scripts. Si se desea evitar, simplemente se debe sustituir la función _get_sentences_ por:
 
     def get_sentences(text):
         words = re.compile('\w+').findall(text)
@@ -123,7 +123,7 @@ Como se puede observar, se realiza una separación aleatoria del texto en frases
 
 La expresión regular **\w+** permite obtener un texto con sólo palabras, evitando otros caracteres.
 
-A continuación, se realiza el entrenamiento:
+A continuación, se realiza el entrenamiento definiendo un _pipeline_ que nos ayuda a procesar la información de forma óptima, y a llevar la salida del _vetorizer_ al _classifier_:
 
     pipe = Pipeline([
             ('vectorizer', TfidfVectorizer(stop_words=stopwords.words('english'), min_df=0)),
@@ -134,7 +134,7 @@ A continuación, se realiza el entrenamiento:
 
 En este caso, se ha optado por usar la librería [sklearn](http://scikit-learn.org/stable/), en concreto **TfidfVectorizer** como utilidad para transformar la información desde europarl a valores numéricos que puede entender la [red bayesiana](https://es.wikipedia.org/wiki/Red_bayesiana). Exactamente ayuda a extraer la característica de [frecuencia de término](https://es.wikipedia.org/wiki/Tf-idf), es decir, es una medida numérica que expresa cuán relevante es una palabra para un documento en una colección.
 
-Y por otro lado, se ha optado por **MultinomialNB** o **Naive Baiyes MultinomialNB**, por su simpleza y ser adecuada para problemas de clasificación.
+Y por otro lado, se ha optado por **MultinomialNB** o **Naive Baiyes MultinomialNB**, por su simpleza y ser adecuada para problemas de clasificación. Más información en el siguiente [link](https://stats.stackexchange.com/a/34002).
 
 Por último, se procede a guardar en fichero el modelo entrenado para su posterior uso en classify.py, y cuyo código se muestra a continuación:
 
