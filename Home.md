@@ -214,16 +214,16 @@ Finalmente, se procede a crear la matriz de confusión, utilizando [nltk](http:/
 
     predicted_str = to_str(predicted)
     
-    confusion_matrix(predicted_str, test)
+    confusion_matrix(predicted_str, test, len(languages_for_classify))
 
 La función _to_str_ hace la transformación desde array de NumPy a lista de _String_. La función confusion_matrix utiliza **nltk.ConfusionMatrix** que provee [nltk](http://www.nltk.org/), el cual espera por un lado las etiquetas a partir de la obtención de los ficheros a clasificar, y los obtenidos a partir de la clasificación. Ambas definiciones se presentan a continuación:
 
     def to_str(array):
         return [str(item) for item in array]
     
-    def confusion_matrix(predicted, test):
+    def confusion_matrix(predicted, test, num_languages):
         cm = nltk.ConfusionMatrix(predicted, test)
-        print(cm.pretty_format(sort_by_count=True, show_percents=True, truncate=11))
+        print(cm.pretty_format(sort_by_count=True, show_percents=True, truncate=num_languages))
 
 ## _classify.py
 
