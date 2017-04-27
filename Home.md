@@ -4,7 +4,7 @@ Este proyecto ha sido desarrollado por Sergio Rodríguez Calvo para ser evaluado
 
 Los requisitos quedan explicados (en inglés) en el siguiente [link](https://github.com/MULCIA/PLNLangDetection#requirements). El objetivo aquí es explicar la solución al problema.
 
-Para la implementación de la solución se ha empleado Python3.6.
+Para la implementación de la solución se ha empleado Python3.6. Un vídeo demostración se puede encontrar [aquí](https://youtu.be/ZA8BFKW_nTo).
 
 Las librerías utilizadas se encuentran en [requirements.txt](https://raw.githubusercontent.com/MULCIA/PLNLangDetection/master/requirements.txt). Su instalación se realiza mediante [pip3](http://stackoverflow.com/a/6587528/4436650), de la siguiente manera:
 
