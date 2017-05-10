@@ -20,3 +20,14 @@ Una vez realizado esto, se necesita extraer características del texto que nos p
 
 ## Módulo de aprendizaje
 
+Este módulo es igual que el anterior, excepto que emplea el modelo obtenido previamente y se utiliza de la misma forma. La diferencia la encontramos cuando ya obtenemos la salida desde la red bayesiana, en este caso, el idioma en el qué está escrito según nuestro modelo.
+
+Como partimos de fuentes diferentes, que en este caso es Wikipedia, conocemos el idioma en el que están escritos los textos. Esto nos permite evaluar cómo de buena es la red bayesiana para este tipo de problemas y/o si está bien entrenada.
+
+La imagen no representa exactamente como funciona este módulo, ya que se tiene como entrada el etiquetado por idioma del texto junto al mismo, y se compara, utilizando una matriz de confusión, para obtener las colisiones, es decir, los errores que se cometen.
+
+**Mostrar código aquí**.
+
+# Demo
+
+**Mostrar demo aquí**.
